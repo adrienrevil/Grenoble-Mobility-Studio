@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light;
+  --ink: #19332f;
+  --muted: #627772;
+  --line: #dce5e0;
+  --paper: #fff;
+  --accent: #176957;
+  --accent-dark: #104c40;
+  --soft: #e8f4ee;
+  --orange: #bc672f;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f3f6f2;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+button, input { font: inherit }
+button { cursor: pointer; color: inherit }
+button:focus-visible, input:focus-visible { outline: 3px solid #65ad94; outline-offset: 2px }
+button:disabled { opacity: .6; cursor: wait }
+[hidden] { display: none !important }
+svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex-shrink: 0 }
+.topbar { height: 72px; background: #142d2b; color: #f4faf5; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; position: relative; z-index: 1001 }
+.brand, .top-actions, .ghost, .local-status { display: flex; align-items: center }
+.brand { gap: 12px }
+.brandmark { width: 43px; height: 43px; color: #a4e0bd; background: #23463f; border: 1px solid #416458; border-radius: 12px; display: grid; place-items: center }
+.brandmark svg { width: 34px }
+.brand strong { display: block; font-size: 21px; letter-spacing: -.045em; line-height: 1.2 }
+.brand span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .19em; color: #a8c7b9; margin-top: 3px }
+.top-actions { gap: 20px }
+.local-status { gap: 8px; color: #c0d8c9; font-size: 13px }
+.local-status i { width: 8px; height: 8px; background: #91dca9; border-radius: 50%; box-shadow: 0 0 0 4px #315247 }
+.ghost { gap: 7px; color: #e2eee6; background: transparent; border: 1px solid #49635a; border-radius: 9px; padding: 9px 12px; font-size: 14px }
+.workspace { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: calc(100dvh - 72px); min-height: 480px }
+.panel { background: var(--paper); overflow-y: auto; border-right: 1px solid var(--line); z-index: 900; box-shadow: 3px 0 16px #173a2510 }
+.panel-inner { padding: 27px 24px 32px }
+.eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .16em; color: var(--accent); display: flex; align-items: center; gap: 8px }
+.line { width: 23px; height: 2px; background: var(--accent) }
+h1 { font-size: 31px; letter-spacing: -.065em; margin: 9px 0 5px; line-height: 1.13 }
+.intro { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 23px }
+.section-title, .field label { font-size: 12px; font-weight: 700; color: #405850 }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #f1f5f2; border: 1px solid var(--line); padding: 4px; border-radius: 12px; margin: 8px 0 20px }
+.modes button { border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 9px 3px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; font-weight: 650 }
+.modes button.selected { background: white; border-color: #b6d2c3; color: var(--accent-dark); box-shadow: 0 1px 3px #1a493315 }
+.modes .icon { width: 17px; height: 17px }
+.field { position: relative }
+.field label { display: block; margin-bottom: 5px }
+.input-wrap { display: flex; align-items: center; gap: 11px; border: 1px solid #cbd9d1; border-radius: 9px; padding: 0 12px; background: #fcfdfc }
+.input-wrap:focus-within { border-color: var(--accent) }
+.dot { flex-shrink: 0; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--accent) }
+.end-dot { border-color: var(--orange); border-radius: 3px }
+input { width: 100%; min-width: 0; background: transparent; border: 0; padding: 12px 0; color: var(--ink); font-size: 14px; outline: none !important }
+.swap { display: flex; align-items: center; justify-content: center; margin: 5px 0 5px auto; border: 1px solid var(--line); border-radius: 8px; background: white; width: 30px; height: 27px }
+.swap .icon { width: 16px; height: 16px }
+.primary { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; background: var(--accent); color: white; font-weight: 700; border: 0; border-radius: 10px; padding: 13px 10px; margin-top: 16px; box-shadow: 0 3px 7px #17695724 }
+.primary:hover { background: var(--accent-dark) }
+.hint { color: var(--muted); font-size: 12px; line-height: 1.45; display: flex; gap: 7px; align-items: flex-start }
+.hint .icon { width: 15px; height: 15px; margin-top: 1px }
+.divider { height: 1px; background: var(--line); margin: 20px 0 }
+h2 { font-size: 18px; letter-spacing: -.035em; margin: 0 }
+.results-heading, .detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px }
+.badge { background: var(--soft); color: var(--accent-dark); padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700 }
+#message { font-size: 13px; line-height: 1.45; color: var(--muted) }
+#message.error { color: #923d26; background: #fff2eb; padding: 10px; border-radius: 8px; margin-bottom: 10px }
+.route-card { display: block; text-align: left; width: 100%; background: white; border: 1px solid var(--line); border-radius: 11px; padding: 12px; margin: 0 0 8px }
+.route-card.active { border: 1.5px solid var(--accent); background: #f0f8f3; box-shadow: inset 3px 0 var(--accent) }
+.card-top, .card-metrics { display: flex; justify-content: space-between; align-items: center; gap: 6px }
+.card-top strong { font-size: 14px }
+.card-top .icon { width: 17px; height: 17px }
+.card-metrics { justify-content: flex-start; margin-top: 7px; color: var(--muted); font-size: 13px }
+.card-metrics b { font-size: 21px; letter-spacing: -.04em; color: var(--ink) }
+.suggestions { position: absolute; z-index: 1100; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px #19332f25; max-height: 220px; overflow: auto }
+.suggestions button, .history-item { width: 100%; text-align: left; border: 0; background: white; padding: 10px 12px; font-size: 13px }
+.suggestions button:hover, .history-item:hover { background: var(--soft) }
+.suggestions small, .history-item small { color: var(--muted); display: block; margin-top: 3px }
+.history-item { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px }
+.outline, .text-btn { display: inline-flex; gap: 5px; align-items: center; border: 1px solid var(--line); background: white; border-radius: 8px; padding: 6px 8px; font-size: 12px }
+.outline .icon { width: 14px; height: 14px }
+.text-btn { border: 0; color: var(--accent); background: transparent }
+#details { margin-top: 15px }
+#steps { max-height: 180px; overflow: auto; padding-left: 23px; font-size: 13px; color: var(--muted); line-height: 1.6 }
+.map-area { min-width: 0; position: relative; overflow: hidden; background: #dce8df }
+#map { position: absolute; inset: 0; z-index: 1 }
+.map-label, .map-tools, .map-key { position: absolute; z-index: 800; display: flex; align-items: center; background: #fffffff2; border: 1px solid #d5e0d9; border-radius: 12px; box-shadow: 0 3px 15px #173a2520 }
+.map-label { top: 18px; left: 18px; padding: 10px 14px; gap: 10px; pointer-events: none }
+.map-label .icon { color: var(--accent); width: 25px; height: 25px }
+.map-label strong, .map-label small { display: block }
+.map-label small { color: var(--muted); font-size: 11px; margin-top: 2px }
+.map-tools { top: 18px; right: 18px; gap: 2px; padding: 4px }
+.map-tools button { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 8px; background: transparent; padding: 8px; font-size: 12px; font-weight: 650 }
+.map-tools button:hover { background: var(--soft) }
+.map-key { bottom: 28px; left: 18px; gap: 8px; font-size: 12px; padding: 8px 12px; pointer-events: none }
+.key-line { width: 23px; height: 4px; border-radius: 4px; background: var(--accent) }
+.map-pin { width: 28px; height: 28px; border-radius: 50% 50% 50% 5px; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 2px 6px #19332f55; display: grid; place-items: center; color: white; font-size: 12px; font-weight: 800 }
+.map-pin span { transform: rotate(45deg) }
+.leaflet-control-zoom { margin-top: 76px !important; border: 1px solid var(--line) !important; border-radius: 9px !important; overflow: hidden }
+.leaflet-control-attribution { font-size: 10px !important }
+dialog { width: min(460px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 18px; padding: 24px; color: var(--ink); box-shadow: 0 20px 60px #102e2450 }
+dialog::backdrop { background: #122b2666 }
+dialog p { font-size: 14px; line-height: 1.55; color: var(--muted) }
+dialog a { color: var(--accent) }
+.dialog-head { display: flex; justify-content: space-between; align-items: center }
+.dialog-head button { border: 0; background: var(--soft); border-radius: 8px; font-size: 22px; width: 30px; height: 30px }
+.stat-box { padding: 12px; background: var(--soft); border-radius: 9px; font-size: 13px; font-weight: 650 }
+@media (max-width: 760px) {
+  .topbar { height: 60px; padding: 0 14px }
+  .brandmark { width: 36px; height: 36px }
+  .brand strong { font-size: 18px }
+  .local-status { display: none }
+  .workspace { display: flex; flex-direction: column-reverse; height: auto; min-height: 0 }
+  .map-area { height: 46dvh; min-height: 280px; position: sticky; top: 0; z-index: 950 }
+  .panel { overflow: visible; border: 0 }
+  .panel-inner { padding: 20px }
+  .map-label { top: 9px; left: 9px; padding: 6px 9px }
+  .map-tools { top: 9px; right: 9px }
+}
+.route-card small { color: var(--muted); font-size: 11px; display: block; margin-top: 3px }
+.result-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px }
+.result-actions .outline { padding: 8px 10px }
+.outline[aria-pressed="true"] { background: var(--soft); border-color: #9dc6b2; color: var(--accent-dark) }
+.compare-legend { position: absolute; z-index: 800; bottom: 28px; left: 18px; display: flex; gap: 12px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fffffff2; font-size: 12px; box-shadow: 0 3px 15px #173a2520 }
+.compare-legend span { display: flex; align-items: center; gap: 5px }
+.compare-legend i { width: 15px; height: 4px; border-radius: 3px }
+.legend-time { background: #176957 }
+.legend-distance { background: #bf672f }
+.legend-quiet { background: #6851a4 }

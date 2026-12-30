@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <title>Grenoble Mobility Studio</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M5 29 15 11l7 12 5-9 9 15H5Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15" cy="11" r="3" fill="currentColor"/><circle cx="27" cy="14" r="3" fill="currentColor"/></svg>
+      </div>
+      <div><strong>Mobility Studio</strong><span>GRENOBLE · LAB</span></div>
+    </div>
+    <div class="top-actions">
+      <span class="local-status"><i></i> Réseau local</span>
+      <button class="ghost" id="about-open"><span data-icon="info"></span> <span>À propos</span></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="panel">
+      <div class="panel-inner">
+        <div class="eyebrow"><span class="line"></span> EXPLORATEUR URBAIN</div>
+        <h1>Planifier un trajet</h1>
+        <p class="intro">Explore les déplacements dans l’agglomération grenobloise.</p>
+        <div class="section-title">Mode de déplacement</div>
+        <div class="modes" role="group" aria-label="Mode de déplacement">
+          <button data-mode="walk"><span data-icon="walk"></span>À pied</button>
+          <button data-mode="bike" class="selected" aria-pressed="true"><span data-icon="bike"></span>Vélo</button>
+          <button data-mode="car"><span data-icon="car"></span>Voiture</button>
+        </div>
+        <form id="planner">
+          <div class="field">
+            <label for="origin">Départ</label>
+            <div class="input-wrap"><span class="dot origin-dot"></span><input id="origin" autocomplete="off" placeholder="Lieu de départ" required></div>
+            <div class="suggestions" id="origin-results" hidden></div>
+          </div>
+          <button class="swap" id="swap" type="button" aria-label="Inverser départ et arrivée"><span data-icon="swap"></span></button>
+          <div class="field">
+            <label for="destination">Arrivée</label>
+            <div class="input-wrap"><span class="dot end-dot"></span><input id="destination" autocomplete="off" placeholder="Lieu d’arrivée" required></div>
+            <div class="suggestions" id="destination-results" hidden></div>
+          </div>
+          <button class="primary" id="calculate" type="submit"><span data-icon="route"></span> Comparer les trajets</button>
+        </form>
+        <p class="hint"><span data-icon="pin"></span> Tu peux aussi sélectionner deux points sur la carte.</p>
+        <div class="divider"></div>
+        <div class="results-heading"><h2>Itinéraires</h2><span id="result-count" class="badge">—</span></div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="results"></div>
+        <div class="result-actions" id="result-actions" hidden>
+          <button class="outline" id="compare-toggle" aria-pressed="false"><span data-icon="layers"></span> Superposer</button>
+          <button class="outline" id="share"><span data-icon="share"></span> Copier le lien</button>
+        </div>
+        <div id="details" hidden>
+          <div class="detail-heading"><h2>Étapes</h2><button id="export" class="outline"><span data-icon="download"></span> GeoJSON</button></div>
+          <ol id="steps"></ol>
+          <p id="snap-note" class="hint"></p>
+        </div>
+        <div class="divider"></div>
+        <div class="results-heading"><h2>Récents</h2><button class="text-btn" id="clear-history">Effacer</button></div>
+        <div id="history"></div>
+      </div>
+    </aside>
+    <section class="map-area" aria-label="Carte interactive de Grenoble">
+      <div id="map"></div>
+      <div class="map-label"><span data-icon="mountain"></span><div><strong>Grenoble</strong><small>Isère, France</small></div></div>
+      <div class="map-tools">
+        <button id="layer-toggle" title="Afficher le réseau local"><span data-icon="layers"></span><span id="layer-label">Réseau</span></button>
+        <button id="reset-map" title="Recentrer la carte" aria-label="Recentrer la carte"><span data-icon="target"></span></button>
+      </div>
+      <div class="map-key"><span class="key-line"></span><span id="map-key-label">Trajet sélectionné</span></div>
+      <div id="compare-legend" class="compare-legend" hidden>
+        <span><i class="legend-time"></i> Rapide</span><span><i class="legend-distance"></i> Court</span><span><i class="legend-quiet"></i> Calme</span>
+      </div>
+    </section>
+  </main>
+  <dialog id="about">
+    <div class="dialog-head"><h2>À propos du studio</h2><button id="about-close" aria-label="Fermer">×</button></div>
+    <p>Un explorateur pédagogique de mobilité pour Grenoble et ses environs. Les itinéraires sont calculés localement à partir d’un instantané OpenStreetMap.</p>
+    <div id="network-stats" class="stat-box"></div>
+    <p>Le critère « voies calmes » pénalise les grandes routes. Les durées reposent sur des vitesses supposées. Le trafic, les feux et certaines restrictions ne sont pas modélisés. Ces résultats ne sont pas destinés à la navigation réelle.</p>
+    <p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · Données ODbL 1.0.</p>
+  </dialog>
+</body>
+</html>
